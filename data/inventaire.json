@@ -553,9 +553,15 @@
           "photos": []
         },
         {
-          "nom": "Paillasson",
+          "nom": "Paillasson de l'entrée",
           "qte": 1,
-          "detail": "IKEA TRAMPA, 60 × 40 cm",
+          "detail": "IKEA TRAMPA, 60 × 40 cm, neuf",
+          "photos": []
+        },
+        {
+          "nom": "Tapis paillasson de la terrasse",
+          "qte": 1,
+          "detail": "Devant la porte de la terrasse",
           "photos": []
         }
       ]
