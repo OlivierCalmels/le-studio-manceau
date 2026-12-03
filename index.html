@@ -6,33 +6,49 @@
 <title>Le studio manceau</title>
 <meta name="description" content="Livret du studio meublé : inventaire détaillé et notices des équipements.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d50'/%3E%3Cpath d='M8 16l8-7 8 7v8H8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="accueil">
 <main class="wrap">
   <header class="hero">
-    <p class="eyebrow">Livret du logement</p>
-    <h1>Le studio manceau</h1>
-    <p class="lead">Bienvenue ! Vous trouverez ici tout ce qui est fourni avec le studio meublé, et le mode d'emploi de chaque équipement.</p>
+    <div>
+      <p class="eyebrow">Livret du logement</p>
+      <h1>Le studio <em>manceau</em></h1>
+      <p class="lead">Bienvenue ! Ici, vous trouverez tout ce qui est fourni avec le studio, et de quoi bien utiliser chaque équipement.</p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="18" y="14" width="84" height="74" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="3"/>
+      <path d="M60 14v74M18 51h84" stroke="var(--line)" stroke-width="3"/>
+      <circle cx="84" cy="32" r="8" fill="var(--honey)" opacity=".85"/>
+      <rect x="14" y="86" width="92" height="8" rx="4" fill="var(--clay)" opacity=".8"/>
+      <path d="M44 86c-6-4-8-12-4-20M44 86c2-8 8-12 14-12M44 86c-8-2-14-6-14-14" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M34 86h20l-3 16H37z" fill="var(--clay)"/>
+    </svg>
   </header>
 
   <div class="cards">
     <a class="card" href="inventaire.html">
-      <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span>
+      <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span>
       <h2>Inventaire détaillé</h2>
-      <p>Tout ce qui est fourni, classé par usage : cuisson, vaisselle, coin repas, couchage, entretien… avec les photos.</p>
-      <span class="go"><span>Ouvrir l'inventaire →</span><span id="count-inv"></span></span>
+      <p>Tout ce qui est fourni, rangé par usage : cuisson, vaisselle, coin repas, couchage, entretien… avec les photos.</p>
+      <span class="go"><span>Voir l'inventaire →</span><span class="pill" id="count-inv"></span></span>
     </a>
-    <a class="card" href="notices.html">
-      <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span>
+    <a class="card alt" href="notices.html">
+      <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span>
       <h2>Notices</h2>
-      <p>Les modes d'emploi officiels des appareils et des meubles : plaques, micro-ondes, réfrigérateur, lit, détecteur de fumée…</p>
-      <span class="go"><span>Ouvrir les notices →</span><span id="count-not"></span></span>
+      <p>Les modes d'emploi des appareils et des meubles, avec quelques conseils pour s'en servir sans souci.</p>
+      <span class="go"><span>Voir les notices →</span><span class="pill" id="count-not"></span></span>
     </a>
   </div>
 
-  <p class="foot">Un équipement ne fonctionne plus ou un objet manque ? Prévenez le propriétaire.</p>
+  <div class="note">
+    <p>Un appareil ne marche plus, ou un objet manque ? Le plus simple est de prévenir le propriétaire.</p>
+  </div>
+
+  <p class="foot"><a href="qr.html">QR code du livret</a></p>
 </main>
 <script src="assets/app.js"></script>
 </body>

@@ -6,6 +6,19 @@ const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLow
 
 const ICON_PHOTO = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 8"/></svg>';
 
+const svgI = p => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const CAT_ICONS = {
+  cuisson: svgI('<path d="M5 11h14v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M3 11h18M9 4c0 1.5 1 1.5 1 3M13 4c0 1.5 1 1.5 1 3"/>'),
+  evier: svgI('<path d="M4 13h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M12 13V6a2 2 0 0 1 4 0"/>'),
+  vaisselle: svgI('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.5"/>'),
+  repas: svgI('<path d="M4 9h16M6 9v10M18 9v10M8 5h8"/>'),
+  literie: svgI('<path d="M3 18V8M21 18v-5H3M7 13V10h6v3"/>'),
+  linge: svgI('<path d="M12 6a2 2 0 1 1 2 2c-1 0-2 .7-2 2l8 5H4l8-5"/>'),
+  entretien: svgI('<path d="M14 3l-4 9M7 12h7l3 9H4z"/>'),
+  securite: svgI('<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>')
+};
+const DEF_ICON = svgI('<rect x="4" y="4" width="16" height="16" rx="3"/>');
+
 /* ---------- Visionneuse de photos ---------- */
 const lb = { list: [], i: 0, cap: "" };
 function openLightbox(photos, caption, start = 0) {
@@ -61,10 +74,10 @@ function renderInventaire(q = "") {
         ? `<button class="thumb" type="button" data-k="${k}" aria-label="Voir la photo : ${esc(it.nom)}"><img src="photos/${esc(ph[0])}" alt="" loading="lazy">${ph.length > 1 ? `<span class="n">${ph.length}</span>` : ""}</button>`
         : `<span class="thumb empty" title="Photo à venir">${ICON_PHOTO}</span>`;
       const notice = it.notice ? `<a class="nl" href="notices.html#${esc(it.notice)}">Voir la notice →</a>` : "";
-      return `<div class="item">${thumb}<div><span class="t">${esc(it.nom)}</span>${it.detail ? `<span class="d">${esc(it.detail)}</span>` : ""}${notice}</div><div class="qty"><small>×</small>${esc(it.qte)}</div></div>`;
+      return `<div class="item">${thumb}<div><span class="t">${esc(it.nom)}</span>${it.detail ? `<span class="d">${esc(it.detail)}</span>` : ""}${notice}</div><div class="qty" aria-label="Quantité : ${esc(it.qte)}">${esc(it.qte)}</div></div>`;
     }).join("");
     const n = items.reduce((a, it) => a + (Number(it.qte) || 0), 0);
-    return `<section class="cat" id="${esc(c.id)}"><div class="cat-h"><h2>${esc(c.titre)}</h2><small>${esc(c.piece)} · ${n} pièce${n > 1 ? "s" : ""}</small></div><div class="list">${rows}</div></section>`;
+    return `<section class="cat" id="${esc(c.id)}"><div class="cat-h"><span class="cat-ico">${CAT_ICONS[c.id] || DEF_ICON}</span><div><h2>${esc(c.titre)}</h2><small>${esc(c.piece)} · ${n} objet${n > 1 ? "s" : ""}</small></div></div><div class="list">${rows}</div></section>`;
   }).join("");
   INV.categories.forEach(c => c.items.forEach(it => { total += Number(it.qte) || 0; pieces++; }));
   $("#inv").innerHTML = html || `<p class="empty-res">Aucun article ne correspond à « ${esc(q)} ».</p>`;
@@ -95,7 +108,7 @@ async function pageNotices() {
   $("#not").innerHTML = data.groupes.map(g => {
     const cards = data.notices.filter(n => n.groupe === g.id).map(n => {
       const links = n.liens.map((l, i) => `<a class="btn${i === 0 ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <span class="src">${esc(l.source)} ↗</span></a>`).join("");
-      const tips = n.astuces && n.astuces.length ? `<ul>${n.astuces.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : "";
+      const tips = n.astuces && n.astuces.length ? `<ul class="tips">${n.astuces.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : "";
       return `<article class="ncard" id="${esc(n.id)}"><h3>${esc(n.nom)}</h3><p class="m">${esc(n.modele)}</p>${tips}<div class="btns">${links}</div></article>`;
     }).join("");
     return `<section class="cat" id="g-${esc(g.id)}"><div class="cat-h"><h2>${esc(g.titre)}</h2></div><div class="ncards">${cards}</div></section>`;
@@ -103,7 +116,21 @@ async function pageNotices() {
   if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
 }
 
+/* ---------- QR code ---------- */
+function pageQR() {
+  const url = "https://oliviercalmels.github.io/le-studio-manceau/";
+  $("#print").onclick = () => window.print();
+  const share = $("#share");
+  if (navigator.share) share.onclick = () => navigator.share({ title: "Le studio manceau", text: "Le livret du studio : inventaire et notices", url }).catch(() => {});
+  else share.hidden = true;
+  $("#copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(url); $("#copy").textContent = "Lien copié ✓"; }
+    catch (e) { prompt("Copiez le lien :", url); }
+  };
+}
+
 const page = document.body.dataset.page;
+if (page === "qr") pageQR();
 if (page === "accueil") pageAccueil();
 if (page === "inventaire") pageInventaire();
 if (page === "notices") pageNotices();

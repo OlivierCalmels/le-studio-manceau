@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>QR code · Le studio manceau</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="qr">
+<main class="wrap">
+  <nav class="top"><a href="./">← Le studio manceau</a><span class="here">QR code</span></nav>
+
+  <section class="qr-sheet">
+    <p class="eyebrow">Bienvenue chez vous</p>
+    <h1>Le studio manceau</h1>
+    <p>Scannez ce code avec l'appareil photo de votre téléphone pour retrouver l'inventaire et les notices du logement.</p>
+    <img class="qr" src="assets/qr-code.svg" alt="QR code vers le livret du studio" width="300" height="300">
+    <p class="url">oliviercalmels.github.io/le-studio-manceau</p>
+  </section>
+
+  <div class="qr-actions no-print">
+    <button class="btn primary" id="print" type="button">Imprimer</button>
+    <a class="btn" href="assets/qr-code.png" download="QR-code-le-studio-manceau.png">Télécharger l'image</a>
+    <button class="btn" id="share" type="button">Partager le lien</button>
+    <button class="btn" id="copy" type="button">Copier le lien</button>
+  </div>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

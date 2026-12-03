@@ -1,12 +1,20 @@
 # Le studio manceau
 
+**Le livret en ligne : https://oliviercalmels.github.io/le-studio-manceau/**
+
+<img src="assets/qr-code.png" alt="QR code vers le livret du studio" width="180">
+
 Livret du studio meublé : inventaire détaillé de ce qui est fourni et notices des équipements.
-Publié avec GitHub Pages.
+Publié avec GitHub Pages depuis la branche `main`.
+
+- QR code à imprimer ou à partager : https://oliviercalmels.github.io/le-studio-manceau/qr.html
+- Image du QR code : [`assets/qr-code.png`](assets/qr-code.png) (ou [`assets/qr-code.svg`](assets/qr-code.svg) pour une impression nette à toute taille)
 
 ## Organisation
 
 - `index.html` : page d'accueil avec les deux cartes (Inventaire détaillé, Notices).
 - `inventaire.html` et `notices.html` : les deux pages, remplies à partir des fichiers de `data/`.
+- `qr.html` : la fiche QR code à imprimer, télécharger ou partager.
 - `data/inventaire.json` : la liste des objets, classés par usage.
 - `data/notices.json` : les équipements, leurs conseils et les liens vers les notices officielles.
 - `photos/` : les photos de l'inventaire.
