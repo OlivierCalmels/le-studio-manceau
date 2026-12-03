@@ -32,7 +32,7 @@
       "items": [
         { "nom": "Couteaux de cuisine à lame céramique", "qte": 2, "detail": "Manche noir", "photos": ["ustensiles-preparation.jpg"] },
         { "nom": "Couteau d'office", "qte": 1, "detail": "Manche en bois", "photos": ["ustensiles-preparation.jpg"] },
-        { "nom": "Éplucheur", "qte": 1, "detail": "", "photos": ["ustensiles-preparation.jpg"] },
+        { "nom": "Économe", "qte": 1, "detail": "", "photos": ["ustensiles-preparation.jpg"] },
         { "nom": "Presse-ail", "qte": 1, "detail": "Inox", "photos": ["ustensiles-preparation.jpg"] },
         { "nom": "Ciseaux de cuisine", "qte": 1, "detail": "", "photos": ["ustensiles-preparation.jpg"] },
         { "nom": "Cuillère en bois", "qte": 1, "detail": "", "photos": ["cuilleres-ustensiles.jpg"] },
@@ -63,7 +63,7 @@
       "titre": "Couverts",
       "piece": "Cuisine",
       "items": [
-        { "nom": "Fourchettes", "qte": 6, "detail": "Dépareillées : manches verts et manches inox", "photos": ["tiroir-couverts.jpg", "dessous-de-plat.jpg"] },
+        { "nom": "Fourchettes", "qte": 6, "detail": "Manches verts et manches inox", "photos": ["tiroir-couverts.jpg", "dessous-de-plat.jpg"] },
         { "nom": "Couteaux de table", "qte": 6, "detail": "4 type Laguiole manche noir, 2 manche vert", "photos": ["couteaux.jpg", "tiroir-couverts.jpg"] },
         { "nom": "Cuillères à soupe", "qte": 4, "detail": "Inox", "photos": ["cuilleres-ustensiles.jpg", "tiroir-couverts.jpg"] },
         { "nom": "Petites cuillères", "qte": 4, "detail": "Dépareillées", "photos": ["petites-cuilleres.jpg", "tiroir-couverts.jpg"] }
@@ -76,7 +76,7 @@
       "items": [
         { "nom": "Table à rabat", "qte": 1, "detail": "IKEA PINNTORP, 75 × 67 cm, 124 cm dépliée", "notice": "table", "photos": ["table-chaises.jpg"] },
         { "nom": "Chaises", "qte": 2, "detail": "IKEA PINNTORP, pin teinté", "notice": "chaises", "photos": ["table-chaises.jpg"] },
-        { "nom": "Sous-verres en laque", "qte": 6, "detail": "Avec leur boîte de rangement", "photos": ["sous-verres.jpg"] },
+        { "nom": "Dessous de verre", "qte": 6, "detail": "En bois peint, rangés dans leur boîte laquée", "photos": ["sous-verres.jpg"] },
         { "nom": "Dessous-de-plat", "qte": 2, "detail": "Un poisson en fonte rouge, un rond tressé", "photos": ["dessous-de-plat.jpg"] }
       ]
     },
