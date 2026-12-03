@@ -1,1 +1,82 @@
-{}
+{
+  "notices/plaques-essentielb-edi25-mode-emploi.pdf": {
+    "source": "https://boulanger.scene7.com/is/content/Boulanger/3497674185732_n_0",
+    "le": "2026-12-03",
+    "octets": 14642746
+  },
+  "notices/micro-ondes-samsung-ms23k3515-mode-emploi.pdf": {
+    "source": "https://org.downloadcenter.samsung.com/downloadfile/ContentsFile.aspx?CDSite=UNI_FR&OriginYN=N&ModelType=N&ModelName=MS23K3515AK&CttFileID=10076986&CDCttType=UM&VPath=UM%2F202502%2F20250218201135045%2FO_DE68-04543F-06_IB_FULL_MW3500K_MS23K3515AW_EF_FR_250207.pdf",
+    "le": "2026-12-03",
+    "octets": 4525135
+  },
+  "notices/evier-langudden-entretien.pdf": {
+    "source": "https://www.ikea.com/fr/fr/manuals/langudden-evier-integre-1-bac-acier-inoxydable__AA-2097106-3-2.pdf",
+    "le": "2026-12-03",
+    "octets": 1018769
+  },
+  "notices/evier-langudden-montage.pdf": {
+    "source": "https://www.ikea.com/fr/fr/assembly_instructions/langudden-evier-integre-1-bac-acier-inoxydable__AA-1832591-10-101.pdf",
+    "le": "2026-12-03",
+    "octets": 4344448
+  },
+  "notices/siphon-lillviken-montage.pdf": {
+    "source": "https://www.ikea.com/fr/fr/assembly_instructions/lillviken-siphon-bonde-1-bac__AA-1989505-6-101.pdf",
+    "le": "2026-12-03",
+    "octets": 2909256
+  },
+  "notices/mitigeur-sallsjon-entretien.pdf": {
+    "source": "https://www.ikea.com/fr/fr/manuals/sallsjoen-mitigeur-avec-poignee-laterale-couleur-acier-inox__AA-2097573-3-2.pdf",
+    "le": "2026-12-03",
+    "octets": 775666
+  },
+  "notices/mitigeur-sallsjon-montage.pdf": {
+    "source": "https://www.ikea.com/fr/fr/assembly_instructions/sallsjoen-mitigeur-avec-poignee-laterale-couleur-acier-inox__AA-2633961-2-101.pdf",
+    "le": "2026-12-03",
+    "octets": 1949003
+  },
+  "notices/knoxhult-entretien.pdf": {
+    "source": "https://www.ikea.com/fr/fr/manuals/knoxhult-element-bas-avec-portes-et-tiroir-blanc__AA-2562659-1-101.pdf",
+    "le": "2026-12-03",
+    "octets": 297200
+  },
+  "notices/knoxhult-120-montage.pdf": {
+    "source": "https://www.ikea.com/fr/fr/assembly_instructions/knoxhult-element-bas-avec-portes-et-tiroir-blanc__AA-2748384-1-101.pdf",
+    "le": "2026-12-03",
+    "octets": 6306426
+  },
+  "notices/knoxhult-180-montage.pdf": {
+    "source": "https://www.ikea.com/fr/fr/assembly_instructions/knoxhult-element-bas-avec-portes-et-tiroir-blanc__AA-1850667-12-101.pdf",
+    "le": "2026-12-03",
+    "octets": 7529401
+  },
+  "notices/lit-hemnes-entretien.pdf": {
+    "source": "https://www.ikea.com/fr/fr/manuals/hemnes-lit-banquette-2-places-structure-blanc__AA-2551000-2-101.pdf",
+    "le": "2026-12-03",
+    "octets": 493411
+  },
+  "notices/matelas-afjall-entretien.pdf": {
+    "source": "https://www.ikea.com/fr/fr/manuals/afjaell-matelas-en-mousse-mi-ferme-blanc__AA-2669970-2-101.pdf",
+    "le": "2026-12-03",
+    "octets": 236761
+  },
+  "notices/lit-hemnes-montage.pdf": {
+    "source": "https://www.ikea.com/fr/fr/assembly_instructions/hemnes-lit-banquette-2-places-structure-blanc__AA-1913852-7-2.pdf",
+    "le": "2026-12-03",
+    "octets": 5717094
+  },
+  "notices/table-pinntorp-montage.pdf": {
+    "source": "https://www.ikea.com/fr/fr/assembly_instructions/pinntorp-table-a-rabat-teinte-brun-clair-teinte-blanc-pin__AA-2300739-2-101.pdf",
+    "le": "2026-12-03",
+    "octets": 1437717
+  },
+  "notices/chaise-pinntorp-montage.pdf": {
+    "source": "https://www.ikea.com/fr/fr/assembly_instructions/pinntorp-chaise-teinte-brun-clair-pin__AA-2423708-2-101.pdf",
+    "le": "2026-12-03",
+    "octets": 839410
+  },
+  "notices/detecteur-kidde-3y29-guide.pdf": {
+    "source": "https://media.weldom.fr/doc_qualite/mi/MI_5605653.pdf",
+    "le": "2026-12-03",
+    "octets": 342237
+  }
+}
