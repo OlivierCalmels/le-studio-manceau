@@ -76,10 +76,11 @@
       "liens": [
         {
           "type": "utilisation",
-          "label": "Mode d'emploi (gamme TSE 1230 à 1284, en français après l'anglais)",
+          "label": "Mode d'emploi (en français à partir de la page 28)",
           "url": "https://www.beko.com/content/dam/czechia-cz-aem/czechia-cz-aemProductCatalog/product-documents/7236148714-TSE1283/en-US-7236148714-201811191509722-User-Manual---File-Longen-US.pdf",
           "source": "Beko",
-          "fichier": "notices/refrigerateur-beko-tse-mode-emploi.pdf"
+          "fichier": "notices/refrigerateur-beko-tse-mode-emploi.pdf",
+          "page": 28
         }
       ]
     },

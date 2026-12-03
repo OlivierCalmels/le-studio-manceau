@@ -117,7 +117,7 @@ async function pageNotices() {
         const local = l.fichier && archive[l.fichier];
         const cls = `btn${i === 0 ? " primary" : ""}`;
         return local
-          ? `<a class="${cls}" href="${esc(l.fichier)}" target="_blank" rel="noopener">${esc(l.label)} <span class="src">PDF</span></a>`
+          ? `<a class="${cls}" href="${esc(l.fichier)}${l.page ? `#page=${l.page}` : ""}" target="_blank" rel="noopener">${esc(l.label)} <span class="src">PDF</span></a>`
           : `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <span class="src">${esc(l.source)} ↗</span></a>`;
       }).join("");
       const srcs = n.liens.filter(l => l.fichier && archive[l.fichier]).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.source)}</a>`);

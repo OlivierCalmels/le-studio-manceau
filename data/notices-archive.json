@@ -78,5 +78,11 @@
     "source": "https://media.weldom.fr/doc_qualite/mi/MI_5605653.pdf",
     "le": "2026-12-03",
     "octets": 342237
+  },
+  "notices/refrigerateur-beko-tse-mode-emploi.pdf": {
+    "source": "https://www.beko.com/content/dam/czechia-cz-aem/czechia-cz-aemProductCatalog/product-documents/7236148714-TSE1283/en-US-7236148714-201811191509722-User-Manual---File-Longen-US.pdf",
+    "le": "2026-12-03",
+    "octets": 7835970,
+    "ajout": "manuel"
   }
 }
