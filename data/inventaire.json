@@ -1,34 +1,72 @@
 {
-  "enCours": true,
+  "enCours": false,
   "categories": [
     {
       "id": "cuisson",
       "titre": "Cuisson et froid",
       "piece": "Cuisine",
       "items": [
-        { "nom": "Plaques à induction 2 foyers", "qte": 1, "detail": "Essentiel B EDI25, sur le meuble à droite en entrant", "notice": "plaques", "photos": [] },
-        { "nom": "Four à micro-ondes", "qte": 1, "detail": "Samsung MS23K3515AK, 23 l, sur le meuble à gauche en entrant", "notice": "micro-ondes", "photos": [] },
-        { "nom": "Réfrigérateur avec compartiment congélation", "qte": 1, "detail": "Beko TSE 1280 M, 120 l, congélation 4 étoiles", "notice": "refrigerateur", "photos": [] }
+        { "nom": "Plaques à induction 2 foyers", "qte": 1, "detail": "Essentiel B EDI25, sur le meuble à droite en entrant", "notice": "plaques", "photos": ["plaques-evier.jpg"] },
+        { "nom": "Four à micro-ondes", "qte": 1, "detail": "Samsung MS23K3515AK, 23 l, noir, sur le meuble à gauche en entrant", "notice": "micro-ondes", "photos": ["micro-ondes.jpg"] },
+        { "nom": "Réfrigérateur avec compartiment congélation", "qte": 1, "detail": "Beko TSE 1280 M : 2 clayettes, 1 bac à légumes, 3 balconnets dans la porte", "notice": "refrigerateur", "photos": ["refrigerateur.jpg", "refrigerateur-interieur.jpg"] },
+        { "nom": "Batterie de cuisine", "qte": 1, "detail": "IKEA GULDÖRING : casseroles 1 l et 2 l, faitout 5 l avec couvercles, poêle 28 cm. Compatible induction", "photos": ["batterie-guldoring.jpg"] }
       ]
     },
     {
       "id": "evier",
-      "titre": "Évier et plans de travail",
+      "titre": "Évier et meubles de cuisine",
       "piece": "Cuisine",
       "items": [
-        { "nom": "Évier inox 1 bac avec siphon", "qte": 1, "detail": "IKEA LÅNGUDDEN", "notice": "evier", "photos": [] },
-        { "nom": "Mitigeur de cuisine", "qte": 1, "detail": "IKEA SALLSJÖN", "notice": "mitigeur", "photos": [] },
-        { "nom": "Meuble évier avec porte et tiroir", "qte": 1, "detail": "IKEA KNOXHULT 120 cm, blanc", "notice": "meubles-cuisine", "photos": [] },
-        { "nom": "Meuble bas avec portes et tiroir", "qte": 1, "detail": "IKEA KNOXHULT 180 cm, blanc", "notice": "meubles-cuisine", "photos": [] },
+        { "nom": "Évier inox 1 bac avec siphon", "qte": 1, "detail": "IKEA LÅNGUDDEN", "notice": "evier", "photos": ["plaques-evier.jpg"] },
+        { "nom": "Mitigeur de cuisine", "qte": 1, "detail": "IKEA SALLSJÖN", "notice": "mitigeur", "photos": ["plaques-evier.jpg"] },
+        { "nom": "Meuble évier avec porte et tiroir", "qte": 1, "detail": "IKEA KNOXHULT 120 cm, blanc, boutons laiton", "notice": "meubles-cuisine", "photos": ["plaques-evier.jpg", "sous-evier-menage.jpg"] },
+        { "nom": "Meuble bas avec portes et tiroir", "qte": 1, "detail": "IKEA KNOXHULT 180 cm, blanc", "notice": "meubles-cuisine", "photos": ["tiroir-couverts.jpg", "etagere-bols-mugs.jpg"] },
+        { "nom": "Range-couverts", "qte": 1, "detail": "Dans le tiroir du meuble de 180 cm", "photos": ["tiroir-couverts.jpg"] },
         { "nom": "Égouttoir à vaisselle", "qte": 1, "detail": "", "photos": [] }
       ]
     },
     {
-      "id": "vaisselle",
-      "titre": "Vaisselle et couverts",
+      "id": "ustensiles",
+      "titre": "Préparation et ustensiles",
       "piece": "Cuisine",
       "items": [
-        { "nom": "Assiettes", "qte": 4, "detail": "Blanches et bleues", "photos": [] }
+        { "nom": "Couteaux de cuisine à lame céramique", "qte": 2, "detail": "Manche noir", "photos": ["ustensiles-preparation.jpg"] },
+        { "nom": "Couteau d'office", "qte": 1, "detail": "Manche en bois", "photos": ["ustensiles-preparation.jpg"] },
+        { "nom": "Éplucheur", "qte": 1, "detail": "", "photos": ["ustensiles-preparation.jpg"] },
+        { "nom": "Presse-ail", "qte": 1, "detail": "Inox", "photos": ["ustensiles-preparation.jpg"] },
+        { "nom": "Ciseaux de cuisine", "qte": 1, "detail": "", "photos": ["ustensiles-preparation.jpg"] },
+        { "nom": "Cuillère en bois", "qte": 1, "detail": "", "photos": ["cuilleres-ustensiles.jpg"] },
+        { "nom": "Spatule en bois", "qte": 1, "detail": "", "photos": ["cuilleres-ustensiles.jpg"] },
+        { "nom": "Passoire inox à anses", "qte": 1, "detail": "", "photos": ["verres-passoire.jpg"] },
+        { "nom": "Saladier", "qte": 1, "detail": "Plastique bleu", "photos": ["etagere-assiettes-saladier.jpg"] },
+        { "nom": "Boîte de conservation", "qte": 1, "detail": "Couvercle turquoise", "photos": ["etagere-assiettes-saladier.jpg"] },
+        { "nom": "Planche à découper", "qte": 1, "detail": "Bois, avec cordelette", "photos": ["etagere-bols-mugs-2.jpg"] }
+      ]
+    },
+    {
+      "id": "vaisselle",
+      "titre": "Vaisselle",
+      "piece": "Cuisine",
+      "items": [
+        { "nom": "Assiettes plates", "qte": 5, "detail": "Blanches à large bord noir", "photos": ["etagere-assiettes-saladier.jpg"] },
+        { "nom": "Assiettes", "qte": 4, "detail": "Encore dans leur papier d'emballage", "photos": ["etagere-bols-mugs.jpg"] },
+        { "nom": "Assiettes creuses", "qte": 2, "detail": "Blanches", "photos": ["etagere-bols-mugs-2.jpg"] },
+        { "nom": "Bols", "qte": 2, "detail": "Blancs", "photos": ["etagere-bols-mugs-2.jpg"] },
+        { "nom": "Verres", "qte": 6, "detail": "IKEA STORSINT 37 cl, dans leur boîte", "photos": ["verres-passoire.jpg"] },
+        { "nom": "Tasses en verre", "qte": 2, "detail": "", "photos": ["etagere-bols-mugs-2.jpg"] },
+        { "nom": "Mug", "qte": 1, "detail": "Noir, intérieur blanc", "photos": ["etagere-bols-mugs-2.jpg"] },
+        { "nom": "Saucière", "qte": 1, "detail": "Céramique jaune", "photos": ["etagere-assiettes-saladier.jpg"] }
+      ]
+    },
+    {
+      "id": "couverts",
+      "titre": "Couverts",
+      "piece": "Cuisine",
+      "items": [
+        { "nom": "Fourchettes", "qte": 6, "detail": "Dépareillées : manches verts et manches inox", "photos": ["tiroir-couverts.jpg", "dessous-de-plat.jpg"] },
+        { "nom": "Couteaux de table", "qte": 6, "detail": "4 type Laguiole manche noir, 2 manche vert", "photos": ["couteaux.jpg", "tiroir-couverts.jpg"] },
+        { "nom": "Cuillères à soupe", "qte": 4, "detail": "Inox", "photos": ["cuilleres-ustensiles.jpg", "tiroir-couverts.jpg"] },
+        { "nom": "Petites cuillères", "qte": 4, "detail": "Dépareillées", "photos": ["petites-cuilleres.jpg", "tiroir-couverts.jpg"] }
       ]
     },
     {
@@ -36,8 +74,10 @@
       "titre": "Coin repas",
       "piece": "Séjour",
       "items": [
-        { "nom": "Table à rabat", "qte": 1, "detail": "IKEA PINNTORP, 75 × 67 cm, 124 cm dépliée", "notice": "table", "photos": [] },
-        { "nom": "Chaises", "qte": 2, "detail": "IKEA PINNTORP, pin teinté", "notice": "chaises", "photos": [] }
+        { "nom": "Table à rabat", "qte": 1, "detail": "IKEA PINNTORP, 75 × 67 cm, 124 cm dépliée", "notice": "table", "photos": ["table-chaises.jpg"] },
+        { "nom": "Chaises", "qte": 2, "detail": "IKEA PINNTORP, pin teinté", "notice": "chaises", "photos": ["table-chaises.jpg"] },
+        { "nom": "Sous-verres en laque", "qte": 6, "detail": "Avec leur boîte de rangement", "photos": ["sous-verres.jpg"] },
+        { "nom": "Dessous-de-plat", "qte": 2, "detail": "Un poisson en fonte rouge, un rond tressé", "photos": ["dessous-de-plat.jpg"] }
       ]
     },
     {
@@ -45,9 +85,12 @@
       "titre": "Couchage et literie",
       "piece": "Séjour",
       "items": [
-        { "nom": "Lit banquette avec 3 tiroirs", "qte": 1, "detail": "IKEA HEMNES blanc, 89 × 209 cm, couchage déplié 160 × 200 cm", "notice": "lit", "photos": [] },
-        { "nom": "Matelas mousse 80 × 200", "qte": 2, "detail": "IKEA ÅFJÄLL mi-ferme", "notice": "lit", "photos": [] },
-        { "nom": "Oreillers", "qte": 2, "detail": "Garnissage mousse à mémoire de forme", "photos": [] }
+        { "nom": "Lit banquette avec 3 tiroirs", "qte": 1, "detail": "IKEA HEMNES blanc, 89 × 209 cm, couchage déplié 160 × 200 cm", "notice": "lit", "photos": ["lit-banquette-2.jpg", "lit-banquette.jpg"] },
+        { "nom": "Matelas mousse 80 × 200", "qte": 2, "detail": "IKEA ÅFJÄLL mi-ferme", "notice": "lit", "photos": ["protege-matelas.jpg"] },
+        { "nom": "Protège-matelas 80 × 200", "qte": 1, "detail": "Matelassé, sur le matelas du dessus", "photos": ["protege-matelas.jpg"] },
+        { "nom": "Draps-housses 80 × 200", "qte": 2, "detail": "IKEA DVALA, blancs", "photos": ["draps-housses-dvala.jpg"] },
+        { "nom": "Couette", "qte": 1, "detail": "Dans sa housse, tiroir du lit", "photos": ["tiroirs-lit-couette-oreiller.jpg"] },
+        { "nom": "Oreillers", "qte": 2, "detail": "Dans les tiroirs du lit", "photos": ["tiroirs-lit-couette-oreiller.jpg"] }
       ]
     },
     {
@@ -55,17 +98,39 @@
       "titre": "Rangement et linge",
       "piece": "Séjour",
       "items": [
-        { "nom": "Étendoir à linge", "qte": 1, "detail": "IKEA FROST, intérieur et extérieur", "notice": "etendoir", "photos": [] },
-        { "nom": "Cintres en bois", "qte": 8, "detail": "IKEA BUMERANG", "photos": [] }
+        { "nom": "Cintres en bois", "qte": 14, "detail": "IKEA BUMERANG, dans le placard", "photos": ["cintres.jpg"] },
+        { "nom": "Étendoir à linge", "qte": 1, "detail": "IKEA FROST, intérieur et extérieur", "notice": "etendoir", "photos": [] }
+      ]
+    },
+    {
+      "id": "sdb",
+      "titre": "Salle d'eau",
+      "piece": "Salle d'eau",
+      "items": [
+        { "nom": "Colonnes de rangement", "qte": 2, "detail": "Noir laqué, 2 portes chacune", "photos": ["colonnes-salle-de-bain.jpg"] },
+        { "nom": "Dérouleur de papier toilette sur pied", "qte": 1, "detail": "Chromé, avec réserve", "photos": ["derouleur-papier-toilette.jpg"] }
+      ]
+    },
+    {
+      "id": "eclairage",
+      "titre": "Éclairage",
+      "piece": "Partout",
+      "items": [
+        { "nom": "Suspension en pétales", "qte": 1, "detail": "Blanche, dans le séjour", "photos": ["suspension-petales.jpg"] },
+        { "nom": "Suspension cage métallique", "qte": 1, "detail": "Fil de métal cuivré", "photos": ["suspension-cuivre.jpg"] },
+        { "nom": "Plafonnier à 3 spots orientables", "qte": 1, "detail": "Chromé", "photos": ["rampe-spots.jpg"] },
+        { "nom": "Réglette lumineuse", "qte": 1, "detail": "Au-dessus de l'évier", "photos": ["reglette-evier.jpg"] }
       ]
     },
     {
       "id": "entretien",
       "titre": "Entretien et ménage",
-      "piece": "Partout",
+      "piece": "Sous l'évier",
       "items": [
-        { "nom": "Balai à plat et seau essoreur", "qte": 1, "detail": "Kit Impact", "photos": [] },
-        { "nom": "Bassine", "qte": 1, "detail": "", "photos": [] }
+        { "nom": "Kit balai à plat et seau essoreur", "qte": 1, "detail": "Impact, neuf dans sa boîte", "photos": ["sous-evier-menage.jpg"] },
+        { "nom": "Seau", "qte": 1, "detail": "Gris, 10 l", "photos": ["sous-evier-menage.jpg"] },
+        { "nom": "Pelle et balayette", "qte": 1, "detail": "", "photos": ["sous-evier-menage.jpg"] },
+        { "nom": "Bassine", "qte": 1, "detail": "Grise", "photos": ["bassine.jpg"] }
       ]
     },
     {

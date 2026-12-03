@@ -15,6 +15,10 @@ const CAT_ICONS = {
   literie: svgI('<path d="M3 18V8M21 18v-5H3M7 13V10h6v3"/>'),
   linge: svgI('<path d="M12 6a2 2 0 1 1 2 2c-1 0-2 .7-2 2l8 5H4l8-5"/>'),
   entretien: svgI('<path d="M14 3l-4 9M7 12h7l3 9H4z"/>'),
+  ustensiles: svgI('<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10"/>'),
+  couverts: svgI('<path d="M8 3v18M6 3v5a2 2 0 0 0 4 0V3M16 21V3c2 1 3 4 3 7h-3"/>'),
+  sdb: svgI('<path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/>'),
+  eclairage: svgI('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>'),
   securite: svgI('<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>')
 };
 const DEF_ICON = svgI('<rect x="4" y="4" width="16" height="16" rx="3"/>');
@@ -71,7 +75,7 @@ function renderInventaire(q = "") {
       const k = INV._idx++;
       INV._map[k] = it;
       const thumb = ph.length
-        ? `<button class="thumb" type="button" data-k="${k}" aria-label="Voir la photo : ${esc(it.nom)}"><img src="photos/${esc(ph[0])}" alt="" loading="lazy">${ph.length > 1 ? `<span class="n">${ph.length}</span>` : ""}</button>`
+        ? `<button class="thumb" type="button" data-k="${k}" aria-label="Voir la photo : ${esc(it.nom)}"><img src="photos/mini/${esc(ph[0])}" alt="" loading="lazy">${ph.length > 1 ? `<span class="n">${ph.length}</span>` : ""}</button>`
         : `<span class="thumb empty" title="Photo à venir">${ICON_PHOTO}</span>`;
       const notice = it.notice ? `<a class="nl" href="notices.html#${esc(it.notice)}">Voir la notice →</a>` : "";
       return `<div class="item">${thumb}<div><span class="t">${esc(it.nom)}</span>${it.detail ? `<span class="d">${esc(it.detail)}</span>` : ""}${notice}</div><div class="qty" aria-label="Quantité : ${esc(it.qte)}">${esc(it.qte)}</div></div>`;

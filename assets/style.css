@@ -12,6 +12,7 @@
   --accent:#8cc3ab;--accent-ink:#13201a;--accent-soft:#25352d;
   --clay:#e39470;--clay-soft:#3b2a20;--honey:#e7b765;--shadow:none}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);
   background-image:radial-gradient(circle at 12% -10%,rgba(231,183,101,.18),transparent 40%),radial-gradient(circle at 110% 10%,rgba(192,102,60,.10),transparent 35%);background-attachment:fixed}
