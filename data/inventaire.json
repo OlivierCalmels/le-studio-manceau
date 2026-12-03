@@ -433,9 +433,19 @@
         {
           "nom": "Étendoir à linge",
           "qte": 1,
-          "detail": "IKEA FROST, intérieur et extérieur, avec pinces à linge",
+          "detail": "IKEA FROST, blanc, pliable, intérieur et extérieur",
           "notice": "etendoir",
-          "photos": []
+          "photos": [
+            "etendoir.jpg"
+          ]
+        },
+        {
+          "nom": "Pinces à linge",
+          "qte": 20,
+          "detail": "Environ, accrochées à l'étendoir",
+          "photos": [
+            "etendoir.jpg"
+          ]
         }
       ]
     },
