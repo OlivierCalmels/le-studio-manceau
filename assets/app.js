@@ -1,0 +1,109 @@
+// Le studio manceau : affichage de l'inventaire et des notices à partir des fichiers de data/.
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const load = f => fetch(f, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+const ICON_PHOTO = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 8"/></svg>';
+
+/* ---------- Visionneuse de photos ---------- */
+const lb = { list: [], i: 0, cap: "" };
+function openLightbox(photos, caption, start = 0) {
+  lb.list = photos; lb.i = start; lb.cap = caption;
+  const d = $("#lb");
+  showPhoto();
+  d.showModal();
+}
+function showPhoto() {
+  const p = lb.list[lb.i];
+  $("#lb-img").src = "photos/" + p;
+  $("#lb-img").alt = lb.cap;
+  $("#lb-cap").textContent = lb.cap + (lb.list.length > 1 ? ` · ${lb.i + 1}/${lb.list.length}` : "");
+  $("#lb-prev").hidden = $("#lb-next").hidden = lb.list.length < 2;
+}
+function step(n) { lb.i = (lb.i + n + lb.list.length) % lb.list.length; showPhoto(); }
+function setupLightbox() {
+  const d = $("#lb"); if (!d) return;
+  $("#lb-close").onclick = () => d.close();
+  $("#lb-prev").onclick = () => step(-1);
+  $("#lb-next").onclick = () => step(1);
+  d.addEventListener("click", e => { if (e.target.tagName === "FIGURE" || e.target === d) d.close(); });
+  d.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+  let x0 = null;
+  d.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  d.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50 && lb.list.length > 1) step(dx < 0 ? 1 : -1); x0 = null; });
+}
+
+/* ---------- Accueil ---------- */
+async function pageAccueil() {
+  try {
+    const [inv, not] = await Promise.all([load("data/inventaire.json"), load("data/notices.json")]);
+    const n = inv.categories.reduce((a, c) => a + c.items.length, 0);
+    $("#count-inv").textContent = `${n} articles`;
+    $("#count-not").textContent = `${not.notices.length} équipements`;
+  } catch (e) { /* les compteurs restent vides */ }
+}
+
+/* ---------- Inventaire ---------- */
+let INV = null;
+function renderInventaire(q = "") {
+  const nq = norm(q.trim());
+  let shown = 0, total = 0, pieces = 0;
+  const html = INV.categories.map(c => {
+    const items = c.items.filter(it => !nq || norm(`${it.nom} ${it.detail} ${c.titre} ${c.piece}`).includes(nq));
+    shown += items.length;
+    if (!items.length) return "";
+    const rows = items.map(it => {
+      const ph = it.photos || [];
+      const k = INV._idx++;
+      INV._map[k] = it;
+      const thumb = ph.length
+        ? `<button class="thumb" type="button" data-k="${k}" aria-label="Voir la photo : ${esc(it.nom)}"><img src="photos/${esc(ph[0])}" alt="" loading="lazy">${ph.length > 1 ? `<span class="n">${ph.length}</span>` : ""}</button>`
+        : `<span class="thumb empty" title="Photo à venir">${ICON_PHOTO}</span>`;
+      const notice = it.notice ? `<a class="nl" href="notices.html#${esc(it.notice)}">Voir la notice →</a>` : "";
+      return `<div class="item">${thumb}<div><span class="t">${esc(it.nom)}</span>${it.detail ? `<span class="d">${esc(it.detail)}</span>` : ""}${notice}</div><div class="qty"><small>×</small>${esc(it.qte)}</div></div>`;
+    }).join("");
+    const n = items.reduce((a, it) => a + (Number(it.qte) || 0), 0);
+    return `<section class="cat" id="${esc(c.id)}"><div class="cat-h"><h2>${esc(c.titre)}</h2><small>${esc(c.piece)} · ${n} pièce${n > 1 ? "s" : ""}</small></div><div class="list">${rows}</div></section>`;
+  }).join("");
+  INV.categories.forEach(c => c.items.forEach(it => { total += Number(it.qte) || 0; pieces++; }));
+  $("#inv").innerHTML = html || `<p class="empty-res">Aucun article ne correspond à « ${esc(q)} ».</p>`;
+  $("#summary").innerHTML = `<span><b>${pieces}</b> articles</span><span><b>${total}</b> objets au total</span><span><b>${INV.categories.length}</b> catégories</span>`;
+}
+async function pageInventaire() {
+  setupLightbox();
+  try { INV = await load("data/inventaire.json"); }
+  catch (e) { $("#inv").innerHTML = '<p class="empty-res">L\'inventaire n\'a pas pu être chargé.</p>'; return; }
+  INV._idx = 0; INV._map = {};
+  if (INV.enCours) $("#banner").hidden = false;
+  $("#chips").innerHTML = INV.categories.map(c => `<a href="#${esc(c.id)}">${esc(c.titre)}</a>`).join("");
+  renderInventaire();
+  $("#q").addEventListener("input", e => { INV._idx = 0; INV._map = {}; renderInventaire(e.target.value); });
+  $("#inv").addEventListener("click", e => {
+    const b = e.target.closest(".thumb[data-k]"); if (!b) return;
+    const it = INV._map[b.dataset.k];
+    openLightbox(it.photos, it.nom);
+  });
+}
+
+/* ---------- Notices ---------- */
+async function pageNotices() {
+  let data;
+  try { data = await load("data/notices.json"); }
+  catch (e) { $("#not").innerHTML = '<p class="empty-res">Les notices n\'ont pas pu être chargées.</p>'; return; }
+  $("#chips").innerHTML = data.groupes.map(g => `<a href="#g-${esc(g.id)}">${esc(g.titre)}</a>`).join("");
+  $("#not").innerHTML = data.groupes.map(g => {
+    const cards = data.notices.filter(n => n.groupe === g.id).map(n => {
+      const links = n.liens.map((l, i) => `<a class="btn${i === 0 ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <span class="src">${esc(l.source)} ↗</span></a>`).join("");
+      const tips = n.astuces && n.astuces.length ? `<ul>${n.astuces.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : "";
+      return `<article class="ncard" id="${esc(n.id)}"><h3>${esc(n.nom)}</h3><p class="m">${esc(n.modele)}</p>${tips}<div class="btns">${links}</div></article>`;
+    }).join("");
+    return `<section class="cat" id="g-${esc(g.id)}"><div class="cat-h"><h2>${esc(g.titre)}</h2></div><div class="ncards">${cards}</div></section>`;
+  }).join("");
+  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+}
+
+const page = document.body.dataset.page;
+if (page === "accueil") pageAccueil();
+if (page === "inventaire") pageInventaire();
+if (page === "notices") pageNotices();

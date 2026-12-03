@@ -1,0 +1,81 @@
+{
+  "enCours": true,
+  "categories": [
+    {
+      "id": "cuisson",
+      "titre": "Cuisson et froid",
+      "piece": "Cuisine",
+      "items": [
+        { "nom": "Plaques à induction 2 foyers", "qte": 1, "detail": "Essentiel B EDI25, sur le meuble à droite en entrant", "notice": "plaques", "photos": [] },
+        { "nom": "Four à micro-ondes", "qte": 1, "detail": "Samsung MS23K3515AK, 23 l, sur le meuble à gauche en entrant", "notice": "micro-ondes", "photos": [] },
+        { "nom": "Réfrigérateur avec compartiment congélation", "qte": 1, "detail": "Beko TSE 1280 M, 120 l, congélation 4 étoiles", "notice": "refrigerateur", "photos": [] }
+      ]
+    },
+    {
+      "id": "evier",
+      "titre": "Évier et plans de travail",
+      "piece": "Cuisine",
+      "items": [
+        { "nom": "Évier inox 1 bac avec siphon", "qte": 1, "detail": "IKEA LÅNGUDDEN", "notice": "evier", "photos": [] },
+        { "nom": "Mitigeur de cuisine", "qte": 1, "detail": "IKEA SALLSJÖN", "notice": "mitigeur", "photos": [] },
+        { "nom": "Meuble évier avec porte et tiroir", "qte": 1, "detail": "IKEA KNOXHULT 120 cm, blanc", "notice": "meubles-cuisine", "photos": [] },
+        { "nom": "Meuble bas avec portes et tiroir", "qte": 1, "detail": "IKEA KNOXHULT 180 cm, blanc", "notice": "meubles-cuisine", "photos": [] },
+        { "nom": "Égouttoir à vaisselle", "qte": 1, "detail": "", "photos": [] }
+      ]
+    },
+    {
+      "id": "vaisselle",
+      "titre": "Vaisselle et couverts",
+      "piece": "Cuisine",
+      "items": [
+        { "nom": "Assiettes", "qte": 4, "detail": "Blanches et bleues", "photos": [] }
+      ]
+    },
+    {
+      "id": "repas",
+      "titre": "Coin repas",
+      "piece": "Séjour",
+      "items": [
+        { "nom": "Table à rabat", "qte": 1, "detail": "IKEA PINNTORP, 75 × 67 cm, 124 cm dépliée", "notice": "table", "photos": [] },
+        { "nom": "Chaises", "qte": 2, "detail": "IKEA PINNTORP, pin teinté", "notice": "chaises", "photos": [] }
+      ]
+    },
+    {
+      "id": "literie",
+      "titre": "Couchage et literie",
+      "piece": "Séjour",
+      "items": [
+        { "nom": "Lit banquette avec 3 tiroirs", "qte": 1, "detail": "IKEA HEMNES blanc, 89 × 209 cm, couchage déplié 160 × 200 cm", "notice": "lit", "photos": [] },
+        { "nom": "Matelas mousse 80 × 200", "qte": 2, "detail": "IKEA ÅFJÄLL mi-ferme", "notice": "lit", "photos": [] },
+        { "nom": "Oreillers", "qte": 2, "detail": "Garnissage mousse à mémoire de forme", "photos": [] }
+      ]
+    },
+    {
+      "id": "linge",
+      "titre": "Rangement et linge",
+      "piece": "Séjour",
+      "items": [
+        { "nom": "Étendoir à linge", "qte": 1, "detail": "IKEA FROST, intérieur et extérieur", "notice": "etendoir", "photos": [] },
+        { "nom": "Cintres en bois", "qte": 8, "detail": "IKEA BUMERANG", "photos": [] }
+      ]
+    },
+    {
+      "id": "entretien",
+      "titre": "Entretien et ménage",
+      "piece": "Partout",
+      "items": [
+        { "nom": "Balai à plat et seau essoreur", "qte": 1, "detail": "Kit Impact", "photos": [] },
+        { "nom": "Bassine", "qte": 1, "detail": "", "photos": [] }
+      ]
+    },
+    {
+      "id": "securite",
+      "titre": "Sécurité et entrée",
+      "piece": "Partout",
+      "items": [
+        { "nom": "Détecteur de fumée", "qte": 1, "detail": "Kidde 3Y29, norme NF EN 14604", "notice": "detecteur", "photos": [] },
+        { "nom": "Paillasson", "qte": 1, "detail": "IKEA TRAMPA, 60 × 40 cm", "photos": [] }
+      ]
+    }
+  ]
+}

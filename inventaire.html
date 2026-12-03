@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Inventaire détaillé · Le studio manceau</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d50'/%3E%3Cpath d='M8 16l8-7 8 7v8H8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="inventaire">
+<main class="wrap">
+  <nav class="top"><a href="./">← Le studio manceau</a><span class="sep">/</span><span>Inventaire</span></nav>
+  <p class="eyebrow">Ce qui est fourni</p>
+  <h1>Inventaire détaillé</h1>
+  <p class="lead">Touchez une photo pour l'agrandir. Les quantités sont celles constatées à l'état des lieux d'entrée.</p>
+  <p class="banner" id="banner" hidden>Inventaire en cours de constitution : la liste et les photos seront complétées très bientôt.</p>
+  <div class="summary" id="summary"></div>
+
+  <div class="tools">
+    <input class="search" id="q" type="search" placeholder="Rechercher un objet (ex. : assiettes, oreiller…)" aria-label="Rechercher dans l'inventaire" autocomplete="off">
+    <nav class="chips" id="chips" aria-label="Catégories"></nav>
+  </div>
+
+  <div id="inv"><p class="empty-res">Chargement…</p></div>
+</main>
+
+<dialog class="lb" id="lb" aria-label="Photo agrandie">
+  <div class="lb-in">
+    <figure><img id="lb-img" alt=""></figure>
+    <p class="lb-cap" id="lb-cap"></p>
+    <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Fermer">×</button>
+    <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Photo précédente">‹</button>
+    <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Photo suivante">›</button>
+  </div>
+</dialog>
+<script src="assets/app.js"></script>
+</body>
+</html>
