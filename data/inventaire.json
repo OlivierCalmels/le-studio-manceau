@@ -37,7 +37,7 @@
         {
           "nom": "Batterie de cuisine",
           "qte": 1,
-          "detail": "IKEA GULDÖRING : casseroles 1 l et 2 l, faitout 5 l avec couvercles, poêle 28 cm. Compatible induction",
+          "detail": "IKEA GULDÖRING, neuve : casseroles 1 l et 2 l, faitout 5 l avec couvercles, poêle 28 cm. Compatible induction",
           "photos": [
             "batterie-guldoring.jpg"
           ]
@@ -157,6 +157,18 @@
           "photos": [
             "cuilleres-ustensiles.jpg"
           ]
+        },
+        {
+          "nom": "Ustensiles de cuisine en métal",
+          "qte": 3,
+          "detail": "Ensemble, rangé dans un tiroir",
+          "photos": []
+        },
+        {
+          "nom": "Couverts à salade",
+          "qte": 3,
+          "detail": "",
+          "photos": []
         },
         {
           "nom": "Passoire inox à anses",
@@ -396,17 +408,9 @@
           ]
         },
         {
-          "nom": "Couette",
-          "qte": 1,
-          "detail": "Dans sa housse, tiroir du lit",
-          "photos": [
-            "tiroirs-lit-couette-oreiller.jpg"
-          ]
-        },
-        {
           "nom": "Oreillers",
           "qte": 2,
-          "detail": "Dans les tiroirs du lit",
+          "detail": "Rangés dans les tiroirs du lit",
           "photos": [
             "tiroirs-lit-couette-oreiller.jpg"
           ]
@@ -441,9 +445,9 @@
       "piece": "Salle d'eau",
       "items": [
         {
-          "nom": "Colonnes de rangement",
-          "qte": 2,
-          "detail": "Noir laqué, 2 portes chacune",
+          "nom": "Meuble double colonne de rangement",
+          "qte": 1,
+          "detail": "Noir laqué, 4 portes",
           "photos": [
             "colonnes-salle-de-bain.jpg"
           ]
