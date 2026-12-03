@@ -1,8 +1,17 @@
 {
   "groupes": [
-    { "id": "cuisine", "titre": "Cuisine" },
-    { "id": "sejour", "titre": "Séjour et couchage" },
-    { "id": "securite", "titre": "Sécurité" }
+    {
+      "id": "cuisine",
+      "titre": "Cuisine"
+    },
+    {
+      "id": "sejour",
+      "titre": "Séjour et couchage"
+    },
+    {
+      "id": "securite",
+      "titre": "Sécurité"
+    }
   ],
   "notices": [
     {
@@ -15,8 +24,20 @@
         "Le ventilateur peut continuer à tourner après l'arrêt : c'est normal, il refroidit l'appareil."
       ],
       "liens": [
-        { "type": "utilisation", "label": "Mode d'emploi", "url": "https://boulanger.scene7.com/is/content/Boulanger/3497674185732_n_0", "source": "Boulanger" },
-        { "type": "autre", "label": "Fiche produit", "url": "https://boulanger.scene7.com/is/content/Boulanger/3497674185732_f_0", "source": "Boulanger" }
+        {
+          "type": "utilisation",
+          "label": "Mode d'emploi",
+          "url": "https://boulanger.scene7.com/is/content/Boulanger/3497674185732_n_0",
+          "source": "Boulanger",
+          "fichier": "notices/plaques-essentielb-edi25-mode-emploi.pdf"
+        },
+        {
+          "type": "autre",
+          "label": "Fiche produit",
+          "url": "https://boulanger.scene7.com/is/content/Boulanger/3497674185732_f_0",
+          "source": "Boulanger",
+          "fichier": "notices/plaques-essentielb-edi25-fiche-produit.pdf"
+        }
       ]
     },
     {
@@ -29,8 +50,19 @@
         "Un code d'erreur s'affiche ? La signification est dans la notice, au chapitre « Code d'information »."
       ],
       "liens": [
-        { "type": "utilisation", "label": "Mode d'emploi", "url": "https://org.downloadcenter.samsung.com/downloadfile/ContentsFile.aspx?CDSite=UNI_FR&OriginYN=N&ModelType=N&ModelName=MS23K3515AK&CttFileID=10076986&CDCttType=UM&VPath=UM%2F202502%2F20250218201135045%2FO_DE68-04543F-06_IB_FULL_MW3500K_MS23K3515AW_EF_FR_250207.pdf", "source": "Samsung" },
-        { "type": "autre", "label": "Page d'assistance Samsung", "url": "https://www.samsung.com/fr/support/model/MS23K3515AK/EF/", "source": "Samsung" }
+        {
+          "type": "utilisation",
+          "label": "Mode d'emploi",
+          "url": "https://org.downloadcenter.samsung.com/downloadfile/ContentsFile.aspx?CDSite=UNI_FR&OriginYN=N&ModelType=N&ModelName=MS23K3515AK&CttFileID=10076986&CDCttType=UM&VPath=UM%2F202502%2F20250218201135045%2FO_DE68-04543F-06_IB_FULL_MW3500K_MS23K3515AW_EF_FR_250207.pdf",
+          "source": "Samsung",
+          "fichier": "notices/micro-ondes-samsung-ms23k3515-mode-emploi.pdf"
+        },
+        {
+          "type": "autre",
+          "label": "Page d'assistance Samsung",
+          "url": "https://www.samsung.com/fr/support/model/MS23K3515AK/EF/",
+          "source": "Samsung"
+        }
       ]
     },
     {
@@ -43,7 +75,13 @@
         "Après une coupure de courant, attendre 5 minutes avant de le rallumer."
       ],
       "liens": [
-        { "type": "utilisation", "label": "Mode d'emploi (gamme TSE 1230 à 1283, partie en français)", "url": "https://www.manualslib.fr/manual/309502/Beko-Tse-1230.html", "source": "ManualsLib" }
+        {
+          "type": "utilisation",
+          "label": "Mode d'emploi (gamme TSE 1230 à 1284, en français après l'anglais)",
+          "url": "https://www.beko.com/content/dam/czechia-cz-aem/czechia-cz-aemProductCatalog/product-documents/7236148714-TSE1283/en-US-7236148714-201811191509722-User-Manual---File-Longen-US.pdf",
+          "source": "Beko",
+          "fichier": "notices/refrigerateur-beko-tse-mode-emploi.pdf"
+        }
       ]
     },
     {
@@ -56,9 +94,27 @@
         "Essuyer l'évier après usage évite les traces de calcaire."
       ],
       "liens": [
-        { "type": "entretien", "label": "Conseils d'entretien", "url": "https://www.ikea.com/fr/fr/manuals/langudden-evier-integre-1-bac-acier-inoxydable__AA-2097106-3-2.pdf", "source": "IKEA" },
-        { "type": "montage", "label": "Notice de montage de l'évier", "url": "https://www.ikea.com/fr/fr/assembly_instructions/langudden-evier-integre-1-bac-acier-inoxydable__AA-1832591-10-101.pdf", "source": "IKEA" },
-        { "type": "montage", "label": "Notice du siphon LILLVIKEN", "url": "https://www.ikea.com/fr/fr/assembly_instructions/lillviken-siphon-bonde-1-bac__AA-1989505-6-101.pdf", "source": "IKEA" }
+        {
+          "type": "entretien",
+          "label": "Conseils d'entretien",
+          "url": "https://www.ikea.com/fr/fr/manuals/langudden-evier-integre-1-bac-acier-inoxydable__AA-2097106-3-2.pdf",
+          "source": "IKEA",
+          "fichier": "notices/evier-langudden-entretien.pdf"
+        },
+        {
+          "type": "montage",
+          "label": "Notice de montage de l'évier",
+          "url": "https://www.ikea.com/fr/fr/assembly_instructions/langudden-evier-integre-1-bac-acier-inoxydable__AA-1832591-10-101.pdf",
+          "source": "IKEA",
+          "fichier": "notices/evier-langudden-montage.pdf"
+        },
+        {
+          "type": "montage",
+          "label": "Notice du siphon LILLVIKEN",
+          "url": "https://www.ikea.com/fr/fr/assembly_instructions/lillviken-siphon-bonde-1-bac__AA-1989505-6-101.pdf",
+          "source": "IKEA",
+          "fichier": "notices/siphon-lillviken-montage.pdf"
+        }
       ]
     },
     {
@@ -70,8 +126,20 @@
         "Nettoyer à l'eau savonneuse et sécher ; le vinaigre blanc dilué enlève le calcaire."
       ],
       "liens": [
-        { "type": "entretien", "label": "Conseils d'entretien", "url": "https://www.ikea.com/fr/fr/manuals/sallsjoen-mitigeur-avec-poignee-laterale-couleur-acier-inox__AA-2097573-3-2.pdf", "source": "IKEA" },
-        { "type": "montage", "label": "Notice de montage", "url": "https://www.ikea.com/fr/fr/assembly_instructions/sallsjoen-mitigeur-avec-poignee-laterale-couleur-acier-inox__AA-2633961-2-101.pdf", "source": "IKEA" }
+        {
+          "type": "entretien",
+          "label": "Conseils d'entretien",
+          "url": "https://www.ikea.com/fr/fr/manuals/sallsjoen-mitigeur-avec-poignee-laterale-couleur-acier-inox__AA-2097573-3-2.pdf",
+          "source": "IKEA",
+          "fichier": "notices/mitigeur-sallsjon-entretien.pdf"
+        },
+        {
+          "type": "montage",
+          "label": "Notice de montage",
+          "url": "https://www.ikea.com/fr/fr/assembly_instructions/sallsjoen-mitigeur-avec-poignee-laterale-couleur-acier-inox__AA-2633961-2-101.pdf",
+          "source": "IKEA",
+          "fichier": "notices/mitigeur-sallsjon-montage.pdf"
+        }
       ]
     },
     {
@@ -83,9 +151,27 @@
         "Essuyer tout de suite l'eau qui coule sur le plan de travail, surtout près des joints."
       ],
       "liens": [
-        { "type": "entretien", "label": "Conseils d'entretien", "url": "https://www.ikea.com/fr/fr/manuals/knoxhult-element-bas-avec-portes-et-tiroir-blanc__AA-2562659-1-101.pdf", "source": "IKEA" },
-        { "type": "montage", "label": "Notice de montage, meuble 120 cm", "url": "https://www.ikea.com/fr/fr/assembly_instructions/knoxhult-element-bas-avec-portes-et-tiroir-blanc__AA-2748384-1-101.pdf", "source": "IKEA" },
-        { "type": "montage", "label": "Notice de montage, meuble 180 cm", "url": "https://www.ikea.com/fr/fr/assembly_instructions/knoxhult-element-bas-avec-portes-et-tiroir-blanc__AA-1850667-12-101.pdf", "source": "IKEA" }
+        {
+          "type": "entretien",
+          "label": "Conseils d'entretien",
+          "url": "https://www.ikea.com/fr/fr/manuals/knoxhult-element-bas-avec-portes-et-tiroir-blanc__AA-2562659-1-101.pdf",
+          "source": "IKEA",
+          "fichier": "notices/knoxhult-entretien.pdf"
+        },
+        {
+          "type": "montage",
+          "label": "Notice de montage, meuble 120 cm",
+          "url": "https://www.ikea.com/fr/fr/assembly_instructions/knoxhult-element-bas-avec-portes-et-tiroir-blanc__AA-2748384-1-101.pdf",
+          "source": "IKEA",
+          "fichier": "notices/knoxhult-120-montage.pdf"
+        },
+        {
+          "type": "montage",
+          "label": "Notice de montage, meuble 180 cm",
+          "url": "https://www.ikea.com/fr/fr/assembly_instructions/knoxhult-element-bas-avec-portes-et-tiroir-blanc__AA-1850667-12-101.pdf",
+          "source": "IKEA",
+          "fichier": "notices/knoxhult-180-montage.pdf"
+        }
       ]
     },
     {
@@ -98,9 +184,27 @@
         "Les 3 tiroirs du dessous servent de rangement."
       ],
       "liens": [
-        { "type": "entretien", "label": "Conseils d'entretien du lit", "url": "https://www.ikea.com/fr/fr/manuals/hemnes-lit-banquette-2-places-structure-blanc__AA-2551000-2-101.pdf", "source": "IKEA" },
-        { "type": "entretien", "label": "Entretien des matelas ÅFJÄLL", "url": "https://www.ikea.com/fr/fr/manuals/afjaell-matelas-en-mousse-mi-ferme-blanc__AA-2669970-2-101.pdf", "source": "IKEA" },
-        { "type": "montage", "label": "Notice de montage", "url": "https://www.ikea.com/fr/fr/assembly_instructions/hemnes-lit-banquette-2-places-structure-blanc__AA-1913852-7-2.pdf", "source": "IKEA" }
+        {
+          "type": "entretien",
+          "label": "Conseils d'entretien du lit",
+          "url": "https://www.ikea.com/fr/fr/manuals/hemnes-lit-banquette-2-places-structure-blanc__AA-2551000-2-101.pdf",
+          "source": "IKEA",
+          "fichier": "notices/lit-hemnes-entretien.pdf"
+        },
+        {
+          "type": "entretien",
+          "label": "Entretien des matelas ÅFJÄLL",
+          "url": "https://www.ikea.com/fr/fr/manuals/afjaell-matelas-en-mousse-mi-ferme-blanc__AA-2669970-2-101.pdf",
+          "source": "IKEA",
+          "fichier": "notices/matelas-afjall-entretien.pdf"
+        },
+        {
+          "type": "montage",
+          "label": "Notice de montage",
+          "url": "https://www.ikea.com/fr/fr/assembly_instructions/hemnes-lit-banquette-2-places-structure-blanc__AA-1913852-7-2.pdf",
+          "source": "IKEA",
+          "fichier": "notices/lit-hemnes-montage.pdf"
+        }
       ]
     },
     {
@@ -112,7 +216,13 @@
         "Les deux rabats se déplient pour passer de 2 à 4 places."
       ],
       "liens": [
-        { "type": "montage", "label": "Notice de montage", "url": "https://www.ikea.com/fr/fr/assembly_instructions/pinntorp-table-a-rabat-teinte-brun-clair-teinte-blanc-pin__AA-2300739-2-101.pdf", "source": "IKEA" }
+        {
+          "type": "montage",
+          "label": "Notice de montage",
+          "url": "https://www.ikea.com/fr/fr/assembly_instructions/pinntorp-table-a-rabat-teinte-brun-clair-teinte-blanc-pin__AA-2300739-2-101.pdf",
+          "source": "IKEA",
+          "fichier": "notices/table-pinntorp-montage.pdf"
+        }
       ]
     },
     {
@@ -122,7 +232,14 @@
       "modele": "IKEA PINNTORP, pin teinté",
       "astuces": [],
       "liens": [
-        { "type": "autre", "label": "Fiche produit (notice de montage en bas de page)", "url": "https://www.ikea.com/fr/fr/p/pinntorp-chaise-teinte-brun-clair-pin-00590480/", "source": "IKEA" }
+        {
+          "type": "montage",
+          "label": "Notice de montage",
+          "url": "https://www.ikea.com/fr/fr/p/pinntorp-chaise-teinte-brun-clair-pin-00590480/",
+          "source": "IKEA",
+          "chercherPdf": "assembly_instructions",
+          "fichier": "notices/chaise-pinntorp-montage.pdf"
+        }
       ]
     },
     {
@@ -134,7 +251,12 @@
         "Utilisable sur la terrasse. Le rentrer en cas de vent fort."
       ],
       "liens": [
-        { "type": "autre", "label": "Fiche produit", "url": "https://www.ikea.com/fr/fr/p/frost-etendoir-a-linge-int-ext-blanc-40244831/", "source": "IKEA" }
+        {
+          "type": "autre",
+          "label": "Fiche produit",
+          "url": "https://www.ikea.com/fr/fr/p/frost-etendoir-a-linge-int-ext-blanc-40244831/",
+          "source": "IKEA"
+        }
       ]
     },
     {
@@ -148,8 +270,19 @@
         "Ne jamais le débrancher ni retirer la pile, même pour cuisiner."
       ],
       "liens": [
-        { "type": "utilisation", "label": "Guide de l'utilisateur", "url": "https://media.weldom.fr/doc_qualite/mi/MI_5605653.pdf", "source": "Kidde, via Weldom" },
-        { "type": "autre", "label": "Page du fabricant", "url": "https://www.fr.kidde.com/en/products/smoke-alarms/3y29", "source": "Kidde" }
+        {
+          "type": "utilisation",
+          "label": "Guide de l'utilisateur",
+          "url": "https://media.weldom.fr/doc_qualite/mi/MI_5605653.pdf",
+          "source": "Kidde, via Weldom",
+          "fichier": "notices/detecteur-kidde-3y29-guide.pdf"
+        },
+        {
+          "type": "autre",
+          "label": "Page du fabricant",
+          "url": "https://www.fr.kidde.com/en/products/smoke-alarms/3y29",
+          "source": "Kidde"
+        }
       ]
     }
   ]

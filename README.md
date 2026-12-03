@@ -17,7 +17,12 @@ Publié avec GitHub Pages depuis la branche `main`.
 - `qr.html` : la fiche QR code à imprimer, télécharger ou partager.
 - `data/inventaire.json` : la liste des objets, classés par usage.
 - `data/notices.json` : les équipements, leurs conseils et les liens vers les notices officielles.
-- `photos/` : les photos de l'inventaire.
+- `photos/` : les photos de l'inventaire (et `photos/mini/` pour les vignettes).
+- `notices/` : les copies PDF des notices, téléchargées automatiquement.
+
+## Notices archivées
+
+Le workflow GitHub Actions « Archiver les notices PDF » télécharge dans `notices/` chaque PDF de `data/notices.json` qui a un champ `fichier`. Il se lance à chaque modification de `data/notices.json`, puis une fois par mois pour rattraper un lien en échec. On peut aussi le lancer à la main depuis l'onglet Actions. Le site propose la copie archivée dès qu'elle existe, et garde le lien vers l'original.
 
 ## Ajouter ou modifier un objet
 

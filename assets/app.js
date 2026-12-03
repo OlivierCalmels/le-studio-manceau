@@ -108,12 +108,22 @@ async function pageNotices() {
   let data;
   try { data = await load("data/notices.json"); }
   catch (e) { $("#not").innerHTML = '<p class="empty-res">Les notices n\'ont pas pu être chargées.</p>'; return; }
+  let archive = {};
+  try { archive = await load("data/notices-archive.json"); } catch (e) { /* pas encore d'archive */ }
   $("#chips").innerHTML = data.groupes.map(g => `<a href="#g-${esc(g.id)}">${esc(g.titre)}</a>`).join("");
   $("#not").innerHTML = data.groupes.map(g => {
     const cards = data.notices.filter(n => n.groupe === g.id).map(n => {
-      const links = n.liens.map((l, i) => `<a class="btn${i === 0 ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <span class="src">${esc(l.source)} ↗</span></a>`).join("");
+      const links = n.liens.map((l, i) => {
+        const local = l.fichier && archive[l.fichier];
+        const cls = `btn${i === 0 ? " primary" : ""}`;
+        return local
+          ? `<a class="${cls}" href="${esc(l.fichier)}" target="_blank" rel="noopener">${esc(l.label)} <span class="src">PDF</span></a>`
+          : `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <span class="src">${esc(l.source)} ↗</span></a>`;
+      }).join("");
+      const srcs = n.liens.filter(l => l.fichier && archive[l.fichier]).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.source)}</a>`);
+      const orig = srcs.length ? `<p class="orig">Copies conservées ici. Originaux : ${[...new Set(srcs)].join(", ")}.</p>` : "";
       const tips = n.astuces && n.astuces.length ? `<ul class="tips">${n.astuces.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : "";
-      return `<article class="ncard" id="${esc(n.id)}"><h3>${esc(n.nom)}</h3><p class="m">${esc(n.modele)}</p>${tips}<div class="btns">${links}</div></article>`;
+      return `<article class="ncard" id="${esc(n.id)}"><h3>${esc(n.nom)}</h3><p class="m">${esc(n.modele)}</p>${tips}<div class="btns">${links}</div>${orig}</article>`;
     }).join("");
     return `<section class="cat" id="g-${esc(g.id)}"><div class="cat-h"><h2>${esc(g.titre)}</h2></div><div class="ncards">${cards}</div></section>`;
   }).join("");

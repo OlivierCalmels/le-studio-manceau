@@ -128,3 +128,4 @@ dialog.lb::backdrop{background:rgba(24,18,12,.92)}
   .cat{break-inside:avoid}
   .qr-sheet{box-shadow:none;border:2px solid #2f5a4b;margin-top:20mm}
 }
+.ncard .orig{margin:10px 0 0;font-size:.8rem;color:var(--muted)}
