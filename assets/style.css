@@ -129,3 +129,19 @@ dialog.lb::backdrop{background:rgba(24,18,12,.92)}
   .qr-sheet{box-shadow:none;border:2px solid #2f5a4b;margin-top:20mm}
 }
 .ncard .orig{margin:10px 0 0;font-size:.8rem;color:var(--muted)}
+
+/* Sections repliables */
+details.cat{background:transparent}
+details.cat>summary{list-style:none;cursor:pointer;user-select:none;-webkit-user-select:none;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:0;box-shadow:var(--shadow);transition:border-color .15s}
+details.cat>summary::-webkit-details-marker{display:none}
+details.cat>summary:hover{border-color:var(--clay)}
+details.cat>summary>div{flex:1;min-width:0}
+details.cat[open]>summary{margin-bottom:12px}
+.chev{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;transition:transform .2s}
+.chev::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.cat[open] .chev{transform:rotate(180deg)}
+.cat{margin-top:12px}
+.chiprow{display:flex;align-items:center;gap:8px;padding-top:10px}
+.chiprow .chips{padding-top:0;flex:1;min-width:0}
+.toggle-all{flex:none;font:inherit;font-size:.85rem;font-weight:800;color:var(--accent);background:transparent;border:0;cursor:pointer;padding:6px 4px;white-space:nowrap}
+@media print{details.cat>summary .chev{display:none}}

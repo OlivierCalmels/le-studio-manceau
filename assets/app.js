@@ -51,6 +51,41 @@ function setupLightbox() {
   d.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50 && lb.list.length > 1) step(dx < 0 ? 1 : -1); x0 = null; });
 }
 
+/* ---------- Sections repliables ---------- */
+const OUVERTS = new Set(); // sections ouvertes à la main, gardées pendant une recherche
+function ouvrirCible(id) {
+  const t = document.getElementById(id); if (!t) return;
+  const d = t.matches("details") ? t : t.closest("details");
+  if (d) d.open = true;
+  t.scrollIntoView({ block: "start" });
+}
+function setupFolding(conteneur) {
+  const box = $(conteneur);
+  box.addEventListener("toggle", e => {
+    const d = e.target; if (!d.matches || !d.matches("details.cat")) return;
+    if ($("#q") && $("#q").value.trim()) return; // ouverture automatique pendant une recherche
+    d.open ? OUVERTS.add(d.id) : OUVERTS.delete(d.id);
+    majToutBtn();
+  }, true);
+  $("#chips").addEventListener("click", e => {
+    const a = e.target.closest("a[href^='#']"); if (!a) return;
+    e.preventDefault(); ouvrirCible(a.getAttribute("href").slice(1));
+  });
+  const btn = $("#toggle-all");
+  if (btn) btn.onclick = () => {
+    const tous = [...box.querySelectorAll("details.cat")];
+    const ouvrir = !tous.every(d => d.open);
+    tous.forEach(d => { d.open = ouvrir; });
+    majToutBtn();
+  };
+  function majToutBtn() {
+    if (!btn) return;
+    const tous = [...box.querySelectorAll("details.cat")];
+    btn.textContent = tous.length && tous.every(d => d.open) ? "Tout replier" : "Tout déplier";
+  }
+  majToutBtn();
+}
+
 /* ---------- Accueil ---------- */
 async function pageAccueil() {
   try {
@@ -81,7 +116,7 @@ function renderInventaire(q = "") {
       return `<div class="item">${thumb}<div><span class="t">${esc(it.nom)}</span>${it.detail ? `<span class="d">${esc(it.detail)}</span>` : ""}${notice}</div><div class="qty" aria-label="Quantité : ${esc(it.qte)}">${esc(it.qte)}</div></div>`;
     }).join("");
     const n = items.reduce((a, it) => a + (Number(it.qte) || 0), 0);
-    return `<section class="cat" id="${esc(c.id)}"><div class="cat-h"><span class="cat-ico">${CAT_ICONS[c.id] || DEF_ICON}</span><div><h2>${esc(c.titre)}</h2><small>${esc(c.piece)} · ${n} objet${n > 1 ? "s" : ""}</small></div></div><div class="list">${rows}</div></section>`;
+    return `<details class="cat" id="${esc(c.id)}"${nq || OUVERTS.has(c.id) ? " open" : ""}><summary class="cat-h"><span class="cat-ico">${CAT_ICONS[c.id] || DEF_ICON}</span><div><h2>${esc(c.titre)}</h2><small>${esc(c.piece)} · ${n} objet${n > 1 ? "s" : ""}</small></div><span class="chev" aria-hidden="true"></span></summary><div class="list">${rows}</div></details>`;
   }).join("");
   INV.categories.forEach(c => c.items.forEach(it => { total += Number(it.qte) || 0; pieces++; }));
   $("#inv").innerHTML = html || `<p class="empty-res">Aucun article ne correspond à « ${esc(q)} ».</p>`;
@@ -95,6 +130,7 @@ async function pageInventaire() {
   if (INV.enCours) $("#banner").hidden = false;
   $("#chips").innerHTML = INV.categories.map(c => `<a href="#${esc(c.id)}">${esc(c.titre)}</a>`).join("");
   renderInventaire();
+  setupFolding("#inv");
   $("#q").addEventListener("input", e => { INV._idx = 0; INV._map = {}; renderInventaire(e.target.value); });
   $("#inv").addEventListener("click", e => {
     const b = e.target.closest(".thumb[data-k]"); if (!b) return;
@@ -125,9 +161,11 @@ async function pageNotices() {
       const tips = n.astuces && n.astuces.length ? `<ul class="tips">${n.astuces.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : "";
       return `<article class="ncard" id="${esc(n.id)}"><h3>${esc(n.nom)}</h3><p class="m">${esc(n.modele)}</p>${tips}<div class="btns">${links}</div>${orig}</article>`;
     }).join("");
-    return `<section class="cat" id="g-${esc(g.id)}"><div class="cat-h"><h2>${esc(g.titre)}</h2></div><div class="ncards">${cards}</div></section>`;
+    const nb = data.notices.filter(n => n.groupe === g.id).length;
+    return `<details class="cat" id="g-${esc(g.id)}"><summary class="cat-h"><div><h2>${esc(g.titre)}</h2><small>${nb} équipement${nb > 1 ? "s" : ""}</small></div><span class="chev" aria-hidden="true"></span></summary><div class="ncards">${cards}</div></details>`;
   }).join("");
-  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  setupFolding("#not");
+  if (location.hash) ouvrirCible(location.hash.slice(1));
 }
 
 /* ---------- QR code ---------- */
@@ -148,3 +186,6 @@ if (page === "qr") pageQR();
 if (page === "accueil") pageAccueil();
 if (page === "inventaire") pageInventaire();
 if (page === "notices") pageNotices();
+
+// À l'impression, tout déplier pour que la liste soit complète.
+window.addEventListener("beforeprint", () => document.querySelectorAll("details.cat").forEach(d => { d.open = true; }));
