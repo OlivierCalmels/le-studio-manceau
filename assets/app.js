@@ -86,10 +86,16 @@ function setupFolding(conteneur) {
   majToutBtn();
 }
 
+/* Photos de l'inventaire à garder sur l'appareil pour la lecture sans réseau (voir hors-ligne.js). */
+const garderPhotos = inv => {
+  window.HORS_LIGNE = [...new Set(inv.categories.flatMap(c => c.items.flatMap(it => it.photos || [])))].flatMap(p => ["photos/mini/" + p, "photos/" + p]);
+};
+
 /* ---------- Accueil ---------- */
 async function pageAccueil() {
   try {
     const [inv, not] = await Promise.all([load("data/inventaire.json"), load("data/notices.json")]);
+    garderPhotos(inv);
     const n = inv.categories.reduce((a, c) => a + c.items.length, 0);
     $("#count-inv").textContent = `${n} articles`;
     $("#count-not").textContent = `${not.notices.length} équipements`;
@@ -126,6 +132,7 @@ async function pageInventaire() {
   setupLightbox();
   try { INV = await load("data/inventaire.json"); }
   catch (e) { $("#inv").innerHTML = '<p class="empty-res">L\'inventaire n\'a pas pu être chargé.</p>'; return; }
+  garderPhotos(INV);
   INV._idx = 0; INV._map = {};
   if (INV.enCours) $("#banner").hidden = false;
   $("#chips").innerHTML = INV.categories.map(c => `<a href="#${esc(c.id)}">${esc(c.titre)}</a>`).join("");
